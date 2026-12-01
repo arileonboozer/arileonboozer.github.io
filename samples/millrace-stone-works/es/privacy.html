@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#FFFFFF">
+<title>Privacidad | Millrace Stone Works | Página de muestra de ALB</title>
+<meta name="description" content="Página de muestra de ALB: donde iría la página de privacidad de un taller de piedra inventado.">
+<link rel="alternate" hreflang="en" href="../privacy.html">
+<style>
+
+:root{
+  --paper:#FFFFFF; --paper-2:#DDE6F1; --card:#FFFFFF; --ink:#14171B; --ink-2:#454B51; --field:#586069; --line:#BFCEDE;
+  --accent:#B5862F; --accent-hover:#C19B5A; --on-accent:#14171B; --accent-text:#865E00; --focus:#865E00; --error:#A7391E;
+  --plate:#F5ECDE;
+  --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gut:20px;
+}
+@media (min-width:720px){:root{--gut:32px}}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:var(--text);line-height:1.6;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-x:clip;font-size:1.0625rem}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,2vw + 1.1rem,2.5rem)}
+p{margin:0 0 16px;text-wrap:pretty}
+a{color:var(--accent-text);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+img{display:block;max-width:100%;height:auto}
+.ic{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip-main{position:absolute;left:12px;top:-80px;background:var(--ink);color:var(--paper);padding:12px 16px;font-weight:700;border-radius:2px;z-index:60}
+.skip-main:focus{top:12px}
+.top{max-width:80rem;margin:0 auto;padding:8px var(--gut);display:flex;align-items:center;justify-content:space-between;gap:4px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.name{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top nav{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+.top nav a{min-height:44px;min-width:44px;justify-content:center;display:inline-flex;align-items:center;color:var(--ink);font-weight:600;font-size:.9375rem}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:2px;border:2px solid var(--ink);background:var(--accent);color:var(--on-accent);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .15s cubic-bezier(.22,1,.36,1)}
+.btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--paper-2)}
+.wrap{max-width:72rem;margin:0 auto;padding:56px var(--gut)}
+.label{font-size:.9375rem;color:var(--ink-2)}
+/* First screen: name, what, town and contact, readable at load. On wide screens the headline sits on the quiet side of the art. */
+.first{max-width:80rem;margin:0 auto}
+.first-text{padding:40px var(--gut) 32px;max-width:42rem}
+.first h1{font-size:clamp(2.1rem,2.6vw + 1.2rem,3.3rem)}
+.first .lede{font-size:1.125rem;color:var(--ink-2);margin:16px 0 0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.skip-scene{--sd-display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600}
+.hero-art{margin:0;background:var(--plate)}
+.hero-art img{width:100%}
+@media (min-width:1100px){
+  .first{display:grid}
+  .first > *{grid-area:1/1}
+  .first-text{align-self:center;max-width:42%;padding:40px 0 40px 56px;z-index:1}
+}
+/* What we make */
+.svc{list-style:none;margin:24px 0 0;padding:0;border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.svc h3{font-size:1.3rem}
+.svc .price{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.svc p{grid-column:1/-1;margin:0;color:var(--ink-2)}
+/* The scroll moment */
+#carve{--len:240svh;background:var(--plate)}
+:where(#carve) > .stage{display:grid;align-content:center;gap:20px 48px;padding:32px var(--gut);max-width:72rem;margin:0 auto}
+@media (min-width:860px){:where(#carve) > .stage{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.carve-art{position:relative;aspect-ratio:4/5;width:min(100%,calc(80svh * .8),30rem);justify-self:center;overflow:clip}
+@media (max-width:859px){.carve-art{width:min(100%,calc(44svh * .8))}}
+.carve-art img{position:absolute;inset:0;width:100%;height:100%}
+.carve-art .sky{--kf:settle;--a:0;--b:1}
+.carve-art .block{opacity:0;--kf:fade-out;--a:.40;--b:.56}
+.carve-art .rough{opacity:0;--kf:in-out;--a:.22;--b:.90}
+.carve-art .final{--kf:fade-in;--a:.56;--b:.74}
+.steps{list-style:none;padding:0;margin:16px 0 12px}
+.steps li{position:relative;padding:12px 0 12px 20px;border-top:1px solid var(--ink)}
+.steps b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.2;margin-bottom:4px}
+/* All 3 steps are always readable; a gold bar marks the stage on screen (decoration) */
+.tick{position:absolute;left:0;top:12px;bottom:12px;width:6px;background:var(--accent);opacity:0}
+.s1 .tick{--kf:tick-first;--a:0;--b:.30}
+.s2 .tick{--kf:tick-middle;--a:.22;--b:.62}
+.s3 .tick{opacity:1;--kf:fade-in;--a:.56;--b:.66}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes in-out{0%{opacity:0}26%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes tick-first{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes tick-middle{0%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
+@keyframes settle{from{transform:scale(1.06)}}
+/* Recent work: made to match, or as the photos came in */
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.toggle{border:0;padding:0;margin:20px 0 0}
+.toggle legend{font-weight:600;padding:0;margin-bottom:8px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:2px;cursor:pointer;font-weight:600}
+.opts input:checked + label{background:var(--ink);color:var(--paper)}
+.opts input:focus-visible + label{outline:3px solid var(--focus);outline-offset:3px}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:24px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,14rem),1fr))}
+.gallery figure{margin:0}
+.gallery img{width:100%;aspect-ratio:4/5;background:var(--plate)}
+.gallery .sent{display:none}
+#work:has(#look-sent:checked) .gallery .sent{display:block}
+#work:has(#look-sent:checked) .gallery .matched{display:none}
+.gallery figcaption{margin-top:8px;color:var(--ink-2);font-size:.9375rem}
+/* Visit */
+.visit{background:var(--paper-2)}
+.cols{display:grid;gap:40px}
+@media (min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hours{width:100%;max-width:28rem;border-collapse:collapse;margin:0 0 20px}
+.hours th,.hours td{text-align:left;padding:8px 0;border-top:1px solid var(--field);font-weight:400}
+.hours th{font-weight:600;padding-right:16px}
+form label{display:block;font-weight:600;margin:16px 0 4px}
+input,textarea{width:100%;max-width:32rem;padding:12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--field);border-radius:2px}
+.hint{font-size:.9375rem;color:var(--ink-2);margin:12px 0 0}
+footer{max-width:72rem;margin:0 auto;padding:24px var(--gut) 48px;color:var(--ink-2);font-size:.9375rem}
+footer p{margin:0 0 8px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+.legal{max-width:44rem;margin:0 auto;padding:48px var(--gut)}
+.legal h1{font-size:2.25rem;margin-bottom:16px}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media print{.actions,.top nav,.opts{display:none}}
+
+.sample-bar{background:#1B1A17;color:#F5F0E6;font:400 .9375rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.sample-bar .sb-in{max-width:72rem;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:20px;row-gap:4px}
+.sample-bar p{margin:0;flex:1 1 24rem;min-width:0}
+.sample-bar a{flex:none}
+.sample-bar a{color:#F5F0E6;font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.sample-bar a:hover{color:#FFFFFF}
+.sample-bar a:focus-visible{outline:3px solid #F5F0E6;outline-offset:2px}
+.sample-bar .ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.demo-toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:50;max-width:30rem;margin:0 auto;background:#1B1A17;color:#F5F0E6;border-radius:6px;padding:12px 12px 12px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 16px rgba(0,0,0,.25);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),visibility 0s linear .15s}
+.demo-toast.on{opacity:1;visibility:visible;transform:none;transition:opacity .15s cubic-bezier(.22,1,.36,1),transform .15s cubic-bezier(.22,1,.36,1),visibility 0s}
+.demo-toast p{margin:4px 0 0;flex:1}
+.demo-toast button{flex:none;min-height:44px;min-width:44px;padding:8px 12px;border:2px solid #F5F0E6;border-radius:4px;background:transparent;color:#F5F0E6;font:600 .9375rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.demo-toast button:focus-visible{outline:3px solid #F5F0E6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.demo-toast,.demo-toast.on{transition:none;transform:none}}
+@media print{.sample-bar,.demo-toast{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-text" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></symbol></svg>
+<a class="skip-main" href="#main">Saltar al contenido principal</a>
+<div class="sample-bar"><div class="sb-in"><p>Muestra de Desarrollo a la Medida de Ari Leon Boozer, con un momento al desplazarse e imágenes con aspecto impreso en los colores del taller. El taller, el pueblo, los precios y el teléfono son inventados.</p><a href="/es/muestras/"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span>Ver todas las muestras</span></a></div></div>
+<header class="top">
+<a class="name" href="index.html">Millrace Stone Works</a>
+<nav aria-label="En esta página"><a href="index.html#make">Lo que hacemos</a><a href="index.html#carve">Cómo se talla</a><a href="index.html#work">Trabajos</a><a href="index.html#visit">Visítenos</a><a href="../privacy.html" hreflang="en" lang="en">English</a></nav>
+</header>
+<main id="main">
+<div class="legal"><h1>Privacidad</h1><p>Este es un sitio de muestra, así que esta página ocupa el lugar de la verdadera.</p><p>Un sitio con formulario de contacto tiene su propia página de privacidad escrita para el negocio: qué recoge el formulario, quién lo ve, cuánto tiempo se guarda y cómo pedir que se borre.</p><p>Esta muestra no guarda nada. Su formulario funciona solo en su navegador, no envía nada, no usa cookies y no carga nada de otros sitios web.</p></div>
+</main>
+<footer><p>Página de muestra de <a href="https://www.arileonboozer.com/es/">ALB</a>. Millrace Stone Works, Landing, los precios y el número de teléfono son inventados, y las estatuas son dibujos por computadora.</p>
+<p class="foot-links"><a href="index.html">Página principal</a></p></footer>
+<div class="demo-toast" id="demo-toast" role="status" aria-live="polite"><p id="demo-msg"></p><button type="button" id="demo-close">Cerrar</button></div>
+<script>
+/* Sample-site demo: buttons and forms show a note instead of opening or sending anything. */
+(function () {
+  var notes = {"text": "Muestra: en su sitio, este botón abre un mensaje de texto a su número.", "call": "Muestra: en su sitio, este botón llama a su número.", "map": "Muestra: en su sitio, esto abre su dirección en Mapas.", "facebook": "Muestra: en su sitio, esto abre su página de Facebook.", "instagram": "Muestra: en su sitio, esto abre su página de Instagram.", "booking": "Muestra: en su sitio, esto abre la página de citas que ya usa, como Square o Booksy.", "form": "Muestra: no se envió nada. En su sitio, este formulario le envía por correo lo que escribió la persona.", "quote": "Muestra: no se envió nada. En su sitio, este formulario le envía la solicitud por correo, con el servicio ya elegido.", "google": "Muestra: en su sitio, esto abre su Perfil de Negocio de Google.", "review": "Muestra: en su sitio, esto abre su página de reseñas de Google, para que sus clientes dejen una reseña.", "email": "Muestra: en su sitio, esto abre un correo a su dirección.", "pay": "Muestra: en su sitio, esto abre la página de pagos que ya usa.", "checkout": "Muestra: no se cobró nada. En su sitio, esto abre la página de pago de Stripe para pagar con tarjeta.", "order": "Muestra: no se pidió nada. En su sitio, el pedido le llega por correo y la persona recibe un correo de confirmación.", "appstore": "Muestra: en su sitio, esto abre la página de su aplicación en el App Store.", "googleplay": "Muestra: en su sitio, esto abre la página de su aplicación en Google Play."};
+  var toast = document.getElementById('demo-toast');
+  var msg = document.getElementById('demo-msg');
+  var timer = null;
+  function hide() { toast.classList.remove('on'); }
+  function show(kind) {
+    msg.textContent = notes[kind] || notes.form;
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(hide, 7000);
+  }
+  document.getElementById('demo-close').addEventListener('click', hide);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { hide(); } });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-demo]');
+    if (!b) { return; }
+    e.preventDefault();
+    var f = b.closest('form');
+    if (f && !f.reportValidity()) { return; }
+    show(b.getAttribute('data-demo'));
+  });
+  document.addEventListener('submit', function (e) { e.preventDefault(); });
+}());
+/* The made-up businesses keep Central time, whatever the visitor's clock says */
+function sampleNow() {
+  var p = new Intl.DateTimeFormat('en-US', {timeZone: 'America/Chicago', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(new Date());
+  var o = {};
+  p.forEach(function (x) { o[x.type] = x.value; });
+  return {d: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(o.weekday), t: (+o.hour % 24) * 60 + (+o.minute)};
+}
+</script>
+</body>
+</html>
