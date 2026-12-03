@@ -468,7 +468,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
 .bignum a:hover{text-decoration:underline;text-decoration-thickness:3px}
 .contact-btns{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:460px}
 .contact-btns .wide{grid-column:1/-1}
-.contact-btns .addr{overflow-wrap:anywhere}
+.contact-btns .addr,.pair .addr{overflow-wrap:anywhere}
 .contact-area{margin-top:16px;color:var(--ink-2)}
 .form{background:var(--card);border:2px solid var(--rule);border-radius:4px;padding:24px 20px}
 @media (min-width:720px){.form{padding:32px}}
@@ -613,7 +613,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
             </a>
             <a class="btn" href="mailto:ari@arileonboozer.com?subject=Website%20inquiry">
               <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
-              <span>Email<span class="sr-only"> ari@arileonboozer.com</span></span>
+              <span>Email <span class="addr">ari@arileonboozer.com</span></span>
             </a>
           </div>
           <a class="cta-link" href="#prices">
