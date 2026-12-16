@@ -360,10 +360,9 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
 
 /* Packages */
 .pkgs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:40px}
+/* From 980px: 2 rows of 3 cards (6 cards since the AI Custom Skill card, 2026-12-16; it was 5 across from 1180px) */
 @media (min-width:980px){
-  .pkgs{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:48px}
-  .pkgs > .pkg{grid-column:span 2}
-  .pkgs > .pkg:nth-child(n+4){grid-column:span 3}
+  .pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
 }
 /* Longer prices: keep every number on the same line in the multi-column layouts. Labels sit on their own line below the number; the "desde" label sits in a row reserved above the number. */
 @media (min-width:980px){
@@ -371,36 +370,15 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
   .pkgs .price .from{display:block;line-height:1.2}
   .pkgs > .pkg:nth-child(4) .price > .from{position:absolute;left:0;top:0}
 }
-/* Wide screens: all five cards in one row, a little tighter */
-@media (min-width:1180px){
-  .pkgs{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
-  .pkgs > .pkg,.pkgs > .pkg:nth-child(n+4){grid-column:auto}
-  .pkgs .pkg{padding:32px 16px 20px}
-  .pkgs .price{font-size:2.5rem;margin-bottom:12px}
-  .pkgs .price .from{font-size:.875rem}
-  .pkgs .turn{font-size:.9375rem;min-height:calc(7em + 18px);padding-bottom:16px;margin-bottom:16px}
-  .pkgs .ticks li,.pkgs .dots li{font-size:.9375rem;padding-left:1.5rem}
-  .pkgs .pkg-note{font-size:.875rem}
-  .pkgs h4{min-height:2.7em}
-  .pkgs .btn{padding-inline:8px;font-size:.9375rem;min-height:calc(2.4em + 28px)}
+/* Keep each row's divider rule, small heading and button lined up: room for the most turnaround lines in either row
+   (5 lines at the narrowest widths, then 4, then 3), a two-line small heading and two-line buttons. Measured 2026-12-16 with Segoe UI. */
+@media (min-width:980px){
+  .pkgs .pkg > h4{min-height:2.7em}
+  .pkgs .btn{min-height:calc(2.4em + 28px)}
 }
-@media (min-width:1440px){
-  .pkgs{gap:20px}
-  .pkgs .pkg{padding:32px 20px 24px}
-  .pkgs .price{font-size:2.9rem}
-  .pkgs .turn,.pkgs .ticks li,.pkgs .dots li{font-size:1rem}
-  .pkgs .pkg-note{font-size:.9375rem}
-  .pkgs .btn{font-size:1rem}
-}
-/* Keep each row's divider rule, small heading and button lined up. Tablet widths (three cards, then two): room for four lines
-   of turnaround text, a two-line small heading in both rows, two-line buttons in the first row, and for the
-   label under the number. Five across (above): room for five lines of turnaround text, as the Custom Build's runs, and two-line buttons */
-@media (min-width:980px) and (max-width:1179.98px){
-  .pkgs .price{min-height:calc(1em + 2.45rem)}
-  .pkgs .turn{min-height:calc(5.6em + 18px)}
-  .pkgs h4{min-height:2.7em}
-  .pkgs > .pkg:nth-child(-n+3) .btn{min-height:calc(2.4em + 28px)}
-}
+@media (min-width:980px) and (max-width:1099.98px){.pkgs .turn{min-height:calc(7em + 18px)}}
+@media (min-width:1100px) and (max-width:1379.98px){.pkgs .turn{min-height:calc(5.6em + 18px)}}
+@media (min-width:1380px){.pkgs .turn{min-height:calc(4.2em + 18px)}}
 .pkg{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--rule);border-radius:4px;padding:32px 24px 24px;overflow:hidden}
 .pkg::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--bar)}
 .pkg-lead::before{background:var(--accent)}
@@ -412,6 +390,11 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
 .pkg-note{margin-bottom:16px}
 .pkg-sample{margin:0 0 16px}
 .pkg-sample a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+/* The upkeep plan inside the AI Custom Skill card */
+.pkg-sub{border-top:2px solid var(--rule);padding-top:16px;margin-bottom:16px}
+.pkg .pkg-sub-h{font:600 1.125rem/1.3 var(--sans);color:var(--ink);margin-bottom:8px}
+.sub-price{font-family:var(--serif);font-weight:700;font-size:2rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums;margin-bottom:12px}
+.sub-price .from{font:600 1rem/1.2 var(--sans);letter-spacing:0;color:var(--ink-2)}
 .ticks,.dots{list-style:none;margin-bottom:24px}
 .ticks li,.dots li{position:relative;padding-left:1.75rem;margin-bottom:.5rem;line-height:1.45}
 .ticks li::before{content:"";position:absolute;left:.3rem;top:.2em;width:.5rem;height:.9rem;border:solid var(--ink-2);border-width:0 2px 2px 0;transform:rotate(42deg)}
@@ -538,17 +521,12 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
 @media print{.faq details::details-content{content-visibility:visible;display:block}}
 /* On a portrait page the work section is one column anyway; as a block it breaks cleanly instead of leaving a near-empty page */
 @media print and (max-width:959px){.work-grid{display:block}.work-facts{margin-top:40px;break-inside:avoid}}
-/* Spanish button labels are longer: keep the five card buttons the same height when they wrap to three lines */
-@media (min-width:1180px){.pkgs .btn{min-height:calc(3.6em + 28px)}}
-/* Longer Spanish names can wrap to two lines: keep the prices lined up */
-@media (min-width:1180px){.pkgs .pkg h3{min-height:2.7em}}
-/* "Informe de Consultoría de IA" is longer still: keep the first three prices lined up at tablet widths, and give all five cards room for three heading lines just above 1180px */
-@media (min-width:980px) and (max-width:1179.98px){.pkgs > .pkg:nth-child(-n+3) h3{min-height:2.7em}}
-@media (min-width:1180px) and (max-width:1199.98px){.pkgs .pkg h3{min-height:4em}}
-/* Spanish turnaround text runs longer: six lines in the first row at the narrowest tablet widths (with three-line buttons there),
-   and six lines for the Desarrollo a la Medida card just above 1180px */
-@media (min-width:980px) and (max-width:1099.98px){.pkgs > .pkg:nth-child(-n+3) .turn{min-height:calc(8.4em + 18px)}.pkgs > .pkg:nth-child(-n+3) .btn{min-height:calc(3.6em + 28px)}}
-@media (min-width:1180px) and (max-width:1279.98px){.pkgs .turn{min-height:calc(8.4em + 18px)}}
+/* Spanish runs longer (2 rows of 3 cards, measured 2026-12-16): "Informe de Consultoría de IA" wraps just above 980px, its button takes 3 lines up to about 1060px,
+   and the turnaround text needs 1 more line from 1100px to about 1140px and from 1360px to about 1380px. Each range has a little room to spare for other fonts. */
+@media (min-width:980px) and (max-width:1023.98px){.pkgs > .pkg:nth-child(-n+3) h3{min-height:2.7em}}
+@media (min-width:980px) and (max-width:1079.98px){.pkgs > .pkg:nth-child(-n+3) .btn{min-height:calc(3.6em + 28px)}}
+@media (min-width:1100px) and (max-width:1159.98px){.pkgs .turn{min-height:calc(7em + 18px)}}
+@media (min-width:1380px) and (max-width:1399.98px){.pkgs .turn{min-height:calc(5.6em + 18px)}}
 </style>
 </head>
 <body id="top">
@@ -792,6 +770,27 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.875rem,3vw + 1.1re
           </ul>
           <p class="pkg-note">Puede pagar cada mes ($30), cada 3 meses ($90) o cada año ($360). El precio es el mismo en cada caso, sin descuento por pagar por adelantado. Cuando usted cancela, el plan sigue hasta el final del mes en curso y, si pagó un trimestre o un año, le reembolso cada mes completo posterior. El tiempo adicional de actualizaciones cuesta $30 por hora, y el tiempo que no se usa no se acumula para el mes siguiente. Si su sitio llega a usar un plan de pago, usted paga esa tarifa directamente. En un Desarrollo a la Medida, el plan cubre el sitio web igual que en un Sitio Completo; los cambios o el mantenimiento del sistema que construí (los datos del sistema, los accesos y los correos programados) se cotizan por escrito. Con un Sitio Completo, también conservo mi acceso a su Google Search Console y a Bing Webmaster Tools, y cuido su configuración. Para el repaso de accesos, le envío una lista corta, y usted entra a sus cuentas y me escribe por mensaje de texto o correo lo que encuentra, así que nunca necesito sus contraseñas ni sus códigos. Las actualizaciones son cambios a sus páginas existentes, como textos, fotos y horarios. Una página nueva o un rediseño se cotiza por separado. El Plan de Mantenimiento Web es para un sitio que yo haya construido para usted, a menos que acordemos otra cosa por escrito. Los chequeos de seguridad son mantenimiento de rutina, no una garantía: no prometen que nunca habrá un acceso no autorizado a un sitio o a una cuenta, ni un uso indebido de ellos. Si un problema daña su sitio, restauro mi copia guardada más reciente de sus archivos en cuanto pueda; eso no encuentra ni corrige la causa. No forman parte del plan: una auditoría de seguridad, averiguar cómo ocurrió una intrusión, limpiar un sitio pirateado, cuidar un sitio que yo no construí y la seguridad de sus teléfonos, computadoras y redes.</p>
           <a class="btn" href="#contact" data-need="Quisiera agregar el Plan de Mantenimiento Web ($30 al mes).">Consultar sobre el Plan de Mantenimiento</a>
+        </article>
+
+        <article class="pkg" id="skill" aria-labelledby="skill-h">
+          <h3 id="skill-h">Habilidad de IA a la Medida</h3>
+          <p class="price">$100 <span class="from">cada una</span></p>
+          <p class="turn">Hecha y probada dentro de 5 días hábiles después de su pago.</p>
+          <h4>Qué incluye</h4>
+          <ul class="ticks">
+            <li>Instrucciones escritas para su propia cuenta de Claude (Claude es un asistente de IA de la empresa Anthropic) que se encargan de 1 tarea de redacción que usted repite, como cotizaciones, recordatorios de pago o respuestas a reseñas</li>
+            <li>Hecha a partir de una hoja breve que usted llena con 2 o 3 ejemplos reales, con los nombres, los teléfonos y los números de tarjeta ocultos, para que los borradores usen sus precios y la forma en que su negocio dice las cosas</li>
+            <li>Pasos por escrito para agregarla a su cuenta de Claude (unos 10 minutos) y para que Anthropic no use sus conversaciones para mejorar su IA. Nunca le pido su contraseña.</li>
+            <li>Solo borradores: no se conecta con sus otros programas ni envía nada, y usted revisa cada borrador antes de enviarlo</li>
+            <li>Usted se la queda, y durante 30 días arreglo lo que no funcione como dice su hoja</li>
+          </ul>
+          <div class="pkg-sub">
+            <h4 class="pkg-sub-h">Plan de Mantenimiento de Habilidades de IA</h4>
+            <p class="sub-price">$30 <span class="from">al mes</span></p>
+            <p>Opcional. Cada mes vuelvo a probar sus habilidades, arreglo lo que deje de funcionar por una actualización de Claude, hago cambios pequeños (hasta 30 minutos de trabajo) y le envío una nota breve. Cancele en cualquier momento.</p>
+          </div>
+          <p class="pkg-note">Necesita su propio plan de Claude, que se le paga a Anthropic, no a mí: el plan gratuito de Claude funciona con límites más estrictos, y Claude Pro cuesta $20 al mes (diciembre de 2026). Las habilidades nunca manejan números de tarjeta, números de Seguro Social ni información de salud. El tiempo que se ahorra varía según el negocio. No es asesoría legal, fiscal ni médica. Se paga por completo antes de que yo comience. Se reembolsa si usted cancela antes o si no puedo entregarla. Otros cambios cuestan $30 por hora. ¿Ya usa Claude o ChatGPT cada semana? Puede que no me necesite: el creador de habilidades de Claude y el complemento Small Business de Anthropic le pueden ayudar a empezar.</p>
+          <a class="btn" href="#contact" data-need="Quisiera una Habilidad de IA a la Medida ($100).">Consultar sobre una Habilidad de IA</a>
         </article>
       </div>
     </div>
