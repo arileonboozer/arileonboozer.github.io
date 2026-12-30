@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -336,7 +339,7 @@ mark{background:var(--amber);color:var(--ink);padding:0 2px}
 <div><button type="button" class="btn btn-go" data-demo="foia">Enviar solicitud</button></div>
 </form></div>
 </div></section>
-<section class="section band"><div class="wrap"><div class="scroll-x"><table class="list"><caption>Quién guarda cada registro</caption>
+<section class="section band"><div class="wrap"><div class="scroll-x" role="region" aria-labelledby="t-cap" tabindex="0"><table class="list"><caption id="t-cap">Quién guarda cada registro</caption>
 <thead><tr><th scope="col">Oficina</th><th scope="col">Registros</th><th scope="col">Teléfono</th></tr></thead><tbody><tr><td>Secretaría del Condado</td><td>Actas y ordenanzas del Quorum Court, licencias de matrimonio, registro de votantes</td><td class='num'>(870) 555-0151</td></tr><tr><td>Secretaría del Tribunal de Circuito</td><td>Expedientes del tribunal de circuito, escrituras y otros documentos de terrenos</td><td class='num'>(870) 555-0152</td></tr><tr><td>Oficina de Tasación</td><td>Valores de propiedades y registros de tasación</td><td class='num'>(870) 555-0153</td></tr><tr><td>Oficina de Recaudación</td><td>Estados de cuenta y recibos de impuestos</td><td class='num'>(870) 555-0154</td></tr><tr><td>Oficina del Sheriff</td><td>Reportes de incidentes y registros de la cárcel</td><td class='num'>(870) 555-0156</td></tr><tr><td>Oficina del juez del condado</td><td>Contratos, licitaciones, Departamento de Caminos y todo lo demás, o si tiene dudas</td><td class='num'>(870) 555-0150</td></tr></tbody></table></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">

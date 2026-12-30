@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -331,7 +334,7 @@ mark{background:var(--amber);color:var(--ink);padding:0 2px}
 <div><button type="button" class="btn btn-go" data-demo="message">Enviar mensaje</button></div>
 </form></div>
 </div></section>
-<section class="section band"><div class="wrap"><div class="scroll-x"><table class="list"><caption>Oficinas</caption>
+<section class="section band"><div class="wrap"><div class="scroll-x" role="region" aria-labelledby="t-cap" tabindex="0"><table class="list"><caption id="t-cap">Oficinas</caption>
 <thead><tr><th scope="col">Oficina</th><th scope="col">Dónde</th><th scope="col">Teléfono</th></tr></thead><tbody><tr><td>Juez del condado</td><td>Sala 101</td><td class='num'>(870) 555-0150</td></tr><tr><td>Secretaría del Condado</td><td>Sala 102</td><td class='num'>(870) 555-0151</td></tr><tr><td>Secretaría del Tribunal de Circuito</td><td>Sala 201</td><td class='num'>(870) 555-0152</td></tr><tr><td>Oficina de Tasación</td><td>Sala 105</td><td class='num'>(870) 555-0153</td></tr><tr><td>Oficina de Recaudación</td><td>Sala 104</td><td class='num'>(870) 555-0154</td></tr><tr><td>Tesorería</td><td>Sala 103</td><td class='num'>(870) 555-0155</td></tr><tr><td>Oficina del Sheriff</td><td>300 East Court Street</td><td class='num'>(870) 555-0156</td></tr><tr><td>Oficina Forense</td><td>300 East Court Street</td><td class='num'>(870) 555-0157</td></tr><tr><td>Agrimensura</td><td>Por medio de la Sala 101</td><td class='num'>(870) 555-0150</td></tr><tr><td>Departamento de Caminos</td><td>Taller de Caminos, 1800 County Road 122</td><td class='num'>(870) 555-0158</td></tr><tr><td>Comisión Electoral</td><td>Sala B-2</td><td class='num'>(870) 555-0159</td></tr></tbody></table></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">

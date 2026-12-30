@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -452,7 +455,10 @@ function sampleNow() {
     C.closures.forEach(function (c) { var m = document.querySelector('#map .mk[data-road="' + c.road + '"][data-s="' + c.status + '"]'); if (m) { m.classList.add('on'); } });
     drawStaff();
   }
+  function say(t) { live.textContent = t.replace('..', '.'); } // 'p.m.' already ends in a period
   function drawStaff() {
+    var typed = {}; // the rows are drawn again: keep what was typed in the others
+    rows.querySelectorAll('select, input').forEach(function (e) { typed[e.id] = e.validity.badInput ? null : e.value; });
     rows.innerHTML = '';
     if (!C.closures.length) { rows.appendChild(el('p', null, L.nothing)); return; }
     C.closures.forEach(function (c) {
@@ -467,27 +473,31 @@ function sampleNow() {
       b.appendChild(lb); b.appendChild(d);
       g.appendChild(a); g.appendChild(b); box.appendChild(g);
       var acts = el('div', 'acts'), save = el('button', 'btn btn-sm', L.save), re = el('button', 'btn btn-sm', L.reopen);
-      save.type = re.type = 'button';
+      save.type = re.type = 'button'; save.id = id + '-u';
       save.setAttribute('aria-label', L.save + ', ' + L.cr + ' ' + c.road); re.setAttribute('aria-label', L.reopen + ', ' + L.cr + ' ' + c.road);
       save.addEventListener('click', function () {
+        if (!d.reportValidity()) { return; } // a half-typed date
         c.status = s.value; c.reopen = d.value || null; c.updated = nowCT(); render();
-        live.textContent = L.liveUpd.replace('{r}', c.road).replace('{s}', L.st[c.status]).replace('{d}', reopenTxt(c)).replace('{t}', stampTxt(c.updated));
+        document.getElementById(id + '-u').focus(); // the rows were drawn again: keep the keyboard's place
+        say(L.liveUpd.replace('{r}', c.road).replace('{s}', L.st[c.status]).replace('{d}', reopenTxt(c)).replace('{t}', stampTxt(c.updated)));
       });
       re.addEventListener('click', function () {
-        var t = nowCT();
+        var t = nowCT(), i = C.closures.indexOf(c);
         C.closures = C.closures.filter(function (x) { return x !== c; });
         C.reopened.unshift({road: c.road, when: t, where: c.where}); render();
-        live.textContent = L.liveRe.replace('{r}', c.road).replace('{t}', stampTxt(t));
+        var next = rows.querySelectorAll('.acts button:last-child'); (next[Math.min(i, next.length - 1)] || document.getElementById('st-road')).focus();
+        say(L.liveRe.replace('{r}', c.road).replace('{t}', stampTxt(t)));
       });
+      if (typed[s.id]) { s.value = typed[s.id]; if (typed[d.id] !== null) { d.value = typed[d.id]; } }
       acts.appendChild(save); acts.appendChild(re); box.appendChild(acts); rows.appendChild(box);
     });
   }
   document.getElementById('st-post').addEventListener('click', function () {
-    var f = document.getElementById('st-form'); if (!f.reportValidity()) { return; }
+    var f = document.getElementById('st-form'), w = document.getElementById('st-where'); w.value = w.value.trim(); if (!f.reportValidity()) { return; }
     var c = {id: nextId++, road: document.getElementById('st-road').value, status: document.getElementById('st-status').value, posted: nowCT(), updated: null,
              reopen: document.getElementById('st-date').value || null, where: document.getElementById('st-where').value.trim(), detour: document.getElementById('st-detour').value.trim()};
     C.closures.unshift(c); render(); f.reset();
-    live.textContent = L.livePost.replace('{r}', c.road).replace('{s}', L.st[c.status]).replace('{t}', stampTxt(c.posted));
+    say(L.livePost.replace('{r}', c.road).replace('{s}', L.st[c.status]).replace('{t}', stampTxt(c.posted)));
   });
   render();
 }());
