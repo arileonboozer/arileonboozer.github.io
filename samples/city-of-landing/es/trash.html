@@ -209,6 +209,9 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .mtg.fresh{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:-4px}
 .mtg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 .mtg h3{margin:0 0 4px}
+.mtg .stamp{white-space:normal}
+.alert,.mtg,.past>li,.posts li,.ed li{overflow-wrap:anywhere}
+.alert>div,.mtg-head>div,.posts li>div{min-width:0}
 .tag{display:inline-block;font:600 .9375rem/1.2 var(--sans);padding:4px 8px;border:2px solid var(--ink);border-radius:2px;margin-bottom:8px}
 .tag.sp{background:var(--ink);color:#FFFFFF}
 .when{font-weight:600;margin:0}
@@ -251,7 +254,10 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .posts .acts{grid-column:auto}
 .unpub{display:grid;gap:12px;padding:16px;background:var(--band);border-radius:4px}
 .state{font-weight:600}
-.state.off{color:var(--late)}
+.state.off,.state.err{color:var(--late)}
+.state.err{margin:0}
+#c-when-err:empty{display:none}
+#c-item-err:not(:empty){margin:12px 0 0}
 .log{font-size:1rem}
 .log td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.9375rem}
 .log td:nth-child(2){white-space:nowrap}
@@ -319,7 +325,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <p><strong>¿No recogieron su basura?</strong> <a href="report.html">Reportar un problema</a></p></div>
 </div></section>
 <section class="section band"><div class="wrap"><h2>Feriados</h2><p>Cuando un feriado cae entre semana, la recolección de ese día y del resto de la semana pasa al día siguiente. El viernes es el día para ponerse al día.</p>
-<div class="scroll-x"><table class="list"><thead><tr><th scope="col">Feriado</th><th scope="col">Fecha</th><th scope="col">Qué cambia</th></tr></thead><tbody id="hol-rows"><tr><td>Día de Acción de Gracias</td><td>Jueves, 26 de noviembre de 2026</td><td>La recolección del jueves pasa al día siguiente</td></tr><tr><td>Navidad</td><td>Viernes, 25 de diciembre de 2026</td><td>Sin cambios</td></tr><tr><td>Año Nuevo</td><td>Viernes, 1 de enero de 2027</td><td>Sin cambios</td></tr><tr><td>Día de los Caídos</td><td>Lunes, 31 de mayo de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr><tr><td>Día de la Independencia</td><td>Lunes, 5 de julio de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr><tr><td>Día del Trabajo</td><td>Lunes, 6 de septiembre de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr></tbody></table></div></div></section>
+<div class="scroll-x" role="region" aria-label="Feriados" tabindex="0"><table class="list"><thead><tr><th scope="col">Feriado</th><th scope="col">Fecha</th><th scope="col">Qué cambia</th></tr></thead><tbody id="hol-rows"><tr><td>Día de Acción de Gracias</td><td>Jueves, 26 de noviembre de 2026</td><td>La recolección del jueves pasa al día siguiente</td></tr><tr><td>Navidad</td><td>Viernes, 25 de diciembre de 2026</td><td>Sin cambios</td></tr><tr><td>Año Nuevo</td><td>Viernes, 1 de enero de 2027</td><td>Sin cambios</td></tr><tr><td>Día de los Caídos</td><td>Lunes, 31 de mayo de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr><tr><td>Día de la Independencia</td><td>Lunes, 5 de julio de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr><tr><td>Día del Trabajo</td><td>Lunes, 6 de septiembre de 2027</td><td>La recolección del lunes, martes, miércoles y jueves pasa al día siguiente</td></tr></tbody></table></div></div></section>
 <section class="section"><div class="wrap"><h2>Ramas y objetos grandes</h2><ul class="dots"><li>Ramas y troncos: se recogen los viernes. Apílelos en la orilla de la calle, de menos de 6 pies de largo, y llame al <span class="ph">(870) 555-0135</span> antes del jueves a las 12 del mediodía.</li><li>Muebles y electrodomésticos: 1 recolección gratis al mes. Llame al <span class="ph">(870) 555-0135</span> para anotarse.</li></ul></div></section>
 </main>
 <footer class="foot"><div class="wrap">

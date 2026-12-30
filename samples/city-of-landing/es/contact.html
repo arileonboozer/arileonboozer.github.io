@@ -209,6 +209,9 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .mtg.fresh{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:-4px}
 .mtg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 .mtg h3{margin:0 0 4px}
+.mtg .stamp{white-space:normal}
+.alert,.mtg,.past>li,.posts li,.ed li{overflow-wrap:anywhere}
+.alert>div,.mtg-head>div,.posts li>div{min-width:0}
 .tag{display:inline-block;font:600 .9375rem/1.2 var(--sans);padding:4px 8px;border:2px solid var(--ink);border-radius:2px;margin-bottom:8px}
 .tag.sp{background:var(--ink);color:#FFFFFF}
 .when{font-weight:600;margin:0}
@@ -251,7 +254,10 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .posts .acts{grid-column:auto}
 .unpub{display:grid;gap:12px;padding:16px;background:var(--band);border-radius:4px}
 .state{font-weight:600}
-.state.off{color:var(--late)}
+.state.off,.state.err{color:var(--late)}
+.state.err{margin:0}
+#c-when-err:empty{display:none}
+#c-item-err:not(:empty){margin:12px 0 0}
 .log{font-size:1rem}
 .log td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.9375rem}
 .log td:nth-child(2){white-space:nowrap}
@@ -307,7 +313,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <main id="main">
 <section class="page-top"><div class="wrap"><h1>Comuníquese con el Ayuntamiento</h1><p class="lede">Ayuntamiento, 300 Front Street, Landing, Arkansas. De lunes a viernes, de 8:00 a. m. a 4:30 p. m., cerrado los feriados de la Ciudad.</p><p class="status" id="hall-status" aria-live="polite"></p><p>Próximo feriado del Ayuntamiento: <span data-hname="0">Día de Acción de Gracias</span>, <time datetime="2026-11-26" data-k="h:0" data-f="day">jueves, 26 de noviembre</time>.</p><p class="btns"><button type="button" class="btn" data-demo="map"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Abrir en Mapas</span></button></p><p><strong>En una emergencia, llame al 911.</strong></p></div></section>
 <section class="section rule-top"><div class="wrap"><h2>Directorio de teléfonos</h2>
-<div class="scroll-x"><table class="list"><thead><tr><th scope="col">Oficina</th><th scope="col">Teléfono</th><th scope="col">Horario</th></tr></thead><tbody><tr><td>Recepción del Ayuntamiento</td><td class="num"><span class="ph">(870) 555-0130</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Secretaría-Tesorería Municipal</td><td class="num"><span class="ph">(870) 555-0134</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Facturación de servicios</td><td class="num"><span class="ph">(870) 555-0136</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Inspección de construcción y permisos</td><td class="num"><span class="ph">(870) 555-0138</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Policía, si no es una emergencia</td><td class="num"><span class="ph">(870) 555-0132</span></td><td>24 horas</td></tr><tr><td>Bomberos, si no es una emergencia</td><td class="num"><span class="ph">(870) 555-0133</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Calles y recolección de basura</td><td class="num"><span class="ph">(870) 555-0135</span></td><td>Lun. a vie., 7:00 a. m. a 3:30 p. m.</td></tr><tr><td>Parques y recreación</td><td class="num"><span class="ph">(870) 555-0139</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Rotura de agua o alcantarillado fuera de horario</td><td class="num"><span class="ph">(870) 555-0161</span></td><td>Noches, fines de semana y feriados</td></tr></tbody></table></div></div></section>
+<div class="scroll-x" role="region" aria-label="Directorio de teléfonos" tabindex="0"><table class="list"><thead><tr><th scope="col">Oficina</th><th scope="col">Teléfono</th><th scope="col">Horario</th></tr></thead><tbody><tr><td>Recepción del Ayuntamiento</td><td class="num"><span class="ph">(870) 555-0130</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Secretaría-Tesorería Municipal</td><td class="num"><span class="ph">(870) 555-0134</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Facturación de servicios</td><td class="num"><span class="ph">(870) 555-0136</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Inspección de construcción y permisos</td><td class="num"><span class="ph">(870) 555-0138</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Policía, si no es una emergencia</td><td class="num"><span class="ph">(870) 555-0132</span></td><td>24 horas</td></tr><tr><td>Bomberos, si no es una emergencia</td><td class="num"><span class="ph">(870) 555-0133</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Calles y recolección de basura</td><td class="num"><span class="ph">(870) 555-0135</span></td><td>Lun. a vie., 7:00 a. m. a 3:30 p. m.</td></tr><tr><td>Parques y recreación</td><td class="num"><span class="ph">(870) 555-0139</span></td><td>Lun. a vie., 8:00 a. m. a 4:30 p. m.</td></tr><tr><td>Rotura de agua o alcantarillado fuera de horario</td><td class="num"><span class="ph">(870) 555-0161</span></td><td>Noches, fines de semana y feriados</td></tr></tbody></table></div></div></section>
 <section class="section band"><div class="wrap"><h2>Enviar un mensaje</h2><p>No es para emergencias. En una emergencia, llame al 911.</p>
 <form class="fields" novalidate>
 <div><label for="m-to">¿A qué oficina?</label><select id="m-to"><option>Secretaría-Tesorería Municipal</option><option>Facturación de servicios</option><option>Inspección de construcción y permisos</option><option>Oficina de la Alcaldía</option><option>Policía, si no es una emergencia</option><option>Parques y recreación</option></select></div>
