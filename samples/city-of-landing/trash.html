@@ -209,6 +209,9 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .mtg.fresh{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:-4px}
 .mtg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 .mtg h3{margin:0 0 4px}
+.mtg .stamp{white-space:normal}
+.alert,.mtg,.past>li,.posts li,.ed li{overflow-wrap:anywhere}
+.alert>div,.mtg-head>div,.posts li>div{min-width:0}
 .tag{display:inline-block;font:600 .9375rem/1.2 var(--sans);padding:4px 8px;border:2px solid var(--ink);border-radius:2px;margin-bottom:8px}
 .tag.sp{background:var(--ink);color:#FFFFFF}
 .when{font-weight:600;margin:0}
@@ -251,7 +254,10 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .posts .acts{grid-column:auto}
 .unpub{display:grid;gap:12px;padding:16px;background:var(--band);border-radius:4px}
 .state{font-weight:600}
-.state.off{color:var(--late)}
+.state.off,.state.err{color:var(--late)}
+.state.err{margin:0}
+#c-when-err:empty{display:none}
+#c-item-err:not(:empty){margin:12px 0 0}
 .log{font-size:1rem}
 .log td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.9375rem}
 .log td:nth-child(2){white-space:nowrap}
@@ -319,7 +325,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <p><strong>Missed pickup?</strong> <a href="report.html">Report a problem</a></p></div>
 </div></section>
 <section class="section band"><div class="wrap"><h2>Holiday schedule</h2><p>When a holiday falls on a weekday, pickup on that day and the rest of that week moves 1 day later. Friday is the catch-up day.</p>
-<div class="scroll-x"><table class="list"><thead><tr><th scope="col">Holiday</th><th scope="col">Date</th><th scope="col">What changes</th></tr></thead><tbody id="hol-rows"><tr><td>Thanksgiving Day</td><td>Thursday, November 26, 2026</td><td>Thursday pickup moves 1 day later</td></tr><tr><td>Christmas Day</td><td>Friday, December 25, 2026</td><td>No change</td></tr><tr><td>New Year's Day</td><td>Friday, January 1, 2027</td><td>No change</td></tr><tr><td>Memorial Day</td><td>Monday, May 31, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr><tr><td>Independence Day</td><td>Monday, July 5, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr><tr><td>Labor Day</td><td>Monday, September 6, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr></tbody></table></div></div></section>
+<div class="scroll-x" role="region" aria-label="Holiday schedule" tabindex="0"><table class="list"><thead><tr><th scope="col">Holiday</th><th scope="col">Date</th><th scope="col">What changes</th></tr></thead><tbody id="hol-rows"><tr><td>Thanksgiving Day</td><td>Thursday, November 26, 2026</td><td>Thursday pickup moves 1 day later</td></tr><tr><td>Christmas Day</td><td>Friday, December 25, 2026</td><td>No change</td></tr><tr><td>New Year's Day</td><td>Friday, January 1, 2027</td><td>No change</td></tr><tr><td>Memorial Day</td><td>Monday, May 31, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr><tr><td>Independence Day</td><td>Monday, July 5, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr><tr><td>Labor Day</td><td>Monday, September 6, 2027</td><td>Monday, Tuesday, Wednesday and Thursday pickups move 1 day later</td></tr></tbody></table></div></div></section>
 <section class="section"><div class="wrap"><h2>Brush, limbs and large items</h2><ul class="dots"><li>Brush and limbs: pickup on Fridays. Stack them at the curb, under 6 feet long, and call <span class="ph">(870) 555-0135</span> by Thursday at noon.</li><li>Furniture and appliances: 1 free pickup a month. Call <span class="ph">(870) 555-0135</span> to get on the list.</li></ul></div></section>
 </main>
 <footer class="foot"><div class="wrap">

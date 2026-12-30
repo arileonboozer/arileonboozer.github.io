@@ -209,6 +209,9 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .mtg.fresh{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:-4px}
 .mtg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 .mtg h3{margin:0 0 4px}
+.mtg .stamp{white-space:normal}
+.alert,.mtg,.past>li,.posts li,.ed li{overflow-wrap:anywhere}
+.alert>div,.mtg-head>div,.posts li>div{min-width:0}
 .tag{display:inline-block;font:600 .9375rem/1.2 var(--sans);padding:4px 8px;border:2px solid var(--ink);border-radius:2px;margin-bottom:8px}
 .tag.sp{background:var(--ink);color:#FFFFFF}
 .when{font-weight:600;margin:0}
@@ -251,7 +254,10 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .posts .acts{grid-column:auto}
 .unpub{display:grid;gap:12px;padding:16px;background:var(--band);border-radius:4px}
 .state{font-weight:600}
-.state.off{color:var(--late)}
+.state.off,.state.err{color:var(--late)}
+.state.err{margin:0}
+#c-when-err:empty{display:none}
+#c-item-err:not(:empty){margin:12px 0 0}
 .log{font-size:1rem}
 .log td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.9375rem}
 .log td:nth-child(2){white-space:nowrap}
@@ -331,6 +337,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <fieldset><legend>Type</legend><div class="choices cols"><label><input type="radio" name="c-type" value="regular" checked>Regular meeting</label><label><input type="radio" name="c-type" value="special">Special meeting</label></div></fieldset>
 <div class="two" style="gap:20px"><div><label for="c-date">Date</label><input type="date" id="c-date" required></div>
 <div><label for="c-time">Time</label><input type="time" id="c-time" value="18:00" required></div></div>
+<p class="state err" id="c-when-err"></p>
 <p class="note" style="margin:0">Try a date 2 days from today to see the late warning.</p>
 <div><label for="c-place">Place</label><input id="c-place" maxlength="120" value="Council Chambers, City Hall, 300 Front Street"></div>
 <div><label for="c-attend">How the public can attend</label><input id="c-attend" maxlength="200" value="In person. To speak during public comment, sign up with the City Clerk before the meeting."></div>
@@ -340,6 +347,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <div class="add"><div><label for="c-item">Agenda item</label><input id="c-item" maxlength="160"></div>
 <div><label for="c-detail">Details (optional)</label><span class="hint" id="c-detail-h">For example, who presents it</span><input id="c-detail" maxlength="120" aria-describedby="c-detail-h"></div>
 <div><button type="button" class="btn" id="c-add">Add item</button></div></div>
+<p class="state err" id="c-item-err" aria-live="polite"></p>
 <p class="sr-only" id="c-items-msg" aria-live="polite"></p></div>
 <div class="blk"><h3><span class="step-n">3</span>Check the deadline and publish</h3>
 <fieldset><legend>Count the 3 days as</legend><div class="choices cols"><label><input type="radio" name="c-count" value="biz" checked>Business days (stricter, the City's setting)</label><label><input type="radio" name="c-count" value="cal">Calendar days</label></div></fieldset>
@@ -358,7 +366,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <p id="al-msg" aria-live="polite" class="state"></p>
 <h4 class="lbl" style="margin-top:24px">Alerts now showing</h4><ul class="posts" id="al-now"></ul></div>
 <div class="blk"><h3>History</h3><p class="note">Every posting, change and sign-in, newest first. Nothing in it can be edited or deleted.</p>
-<div class="scroll-x"><table class="list log"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th></tr></thead><tbody id="c-log"></tbody></table></div>
+<div class="scroll-x" role="region" aria-label="History" tabindex="0"><table class="list log"><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th></tr></thead><tbody id="c-log"></tbody></table></div>
 <button type="button" class="btn" id="c-csv"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Download the history (CSV)</span></button></div>
 </div>
 </div></div></section>
@@ -504,7 +512,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&
 <script>
 /* Meetings: the public list and the clerk's posting tool share 1 list in memory. Nothing is saved or sent. */
 (function () {
-  var C = {"bodies": {"council": {"name": "City council", "place": "Council Chambers, City Hall, 300 Front Street", "chair": "Mayor Lorene Whitlow", "members": ["Odom", "Mejía", "Pettus", "Holloway", "Greer", "Saldaña", "Kimbrough", "Easley"], "word": "aldermen"}, "plan": {"name": "Planning commission", "place": "Council Chambers, City Hall, 300 Front Street", "chair": "Chair Nora Beasley", "members": ["Beasley", "Lusk", "Ruiz", "Ingram", "Stovall"], "word": "members"}, "parks": {"name": "Parks and recreation board", "place": "Depot Park Community Building, 400 Depot Street", "chair": "Chair Bev Haskins", "members": ["Haskins", "Tull", "Paredes", "Moss", "Pike"], "word": "members"}}, "pool": {"council": ["An ordinance setting water and sewer rates (1st reading)", "A resolution to apply for a state grant for Front Street sidewalks", "Accept the low bid for the 2027 street overlay", "A resolution setting the City's holiday schedule", "An ordinance amending the rules for yard sales", "Buy a used dump truck for the Street Department, up to $48,000", "A resolution naming the new pavilion at Riverfront Park", "Appoint a member to the Planning Commission", "An ordinance closing an unused alley behind Depot Street"], "plan": ["Public hearing: rezoning 410 Depot Street from residential (R-1) to commercial (C-2)", "Variance: a carport 3 feet from the side lot line at 612 Pecan Street", "Site plan: a new retail building in the 1400 block of Sweetgum Avenue", "Lot split: 2 lots at 905 Bayou Drive", "Review the draft sign rules"], "parks": ["Repairs to the Riverfront Park pavilion roof", "Youth ball league fees for 2027", "Christmas parade route on Front Street", "Splash pad hours for next summer", "Lights for the Depot Park walking trail"]}, "mon": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "clerk": "Marla Vickery", "attend": "In person. To speak during public comment, sign up with the City Clerk before the meeting.", "attendSp": "In person. The meeting is recorded with sound.", "special": ["Accept the low bid for the River Road water main repair", "A resolution to pay for the repair from the water reserve fund"], "fixed": {"call": "Call to order and roll call", "min": "Approve the minutes of the {d} meeting", "fin": "Financial report for {m}", "dept": "Department reports: police, fire, water and sewer, streets", "pc": "Public comment (sign up with the City Clerk before the meeting, 3 minutes each)", "adj": "Adjourn"}, "mn": {"call": "{who} called the meeting to order at {t}. Present: {p} of {n} {word}.", "absent": "Absent: {a}.", "passed": "Passed. Motion: {m}. Second: {s}. Vote: {y}–{no}.", "tabled": "Tabled to the next meeting. Motion: {m}. Second: {s}. Vote: {y}–{no}.", "report": "Given. No vote needed.", "pc": ["No one signed up to speak.", "1 person spoke.", "2 people spoke."], "adj": "Adjourned at {t}"}, "l": {"regular": "Regular meeting", "special": "Special meeting", "where": "Where", "attend": "How to attend", "agenda": "Agenda ({n} items)", "print": "Print this agenda", "notYet": "Agenda not posted yet", "postsOn": "Planned for {d}", "cancelled": "Cancelled. There are no items this month.", "minutes": "Minutes, approved {d}", "draft": "Draft minutes are posted here after the board approves them at its next meeting.", "rec": "Play recording ({n} min)", "signed": "Signed original on file with the City Clerk.", "noneUp": "No upcoming meetings match these filters.", "nonePast": "No past meetings match these filters.", "count": "Upcoming meetings: {u}. Past meetings: {p}.", "allBoards": "All boards", "allYears": "All years", "posted": "Posted", "again": "Posted again", "showAll": "Show all {n} past meetings"}, "s": {"signin": "Signed in", "signout": "Signed out", "who": "M. Vickery", "ruleBiz": "Act 505 of 2025: a regular meeting's agenda must be online at least 3 days before the meeting. This count uses 3 business days.", "ruleCal": "Act 505 of 2025: a regular meeting's agenda must be online at least 3 days before the meeting. This count uses 3 calendar days.", "ruleSp": "Act 505 of 2025: a special meeting's agenda must be online at least 2 hours before the meeting. State law also asks you to tell the local news media at least 2 hours ahead.", "postBy": "Post by {d}", "ok": "On time if you publish now ({n}).", "late": "Late: it is now {n}, after the deadline. You can still publish. The late posting goes in the history.", "past": "This date and time have passed. Pick a later date or time.", "pick": "Pick a date and time to see the posting deadline.", "needItems": "Add at least 1 agenda item.", "needLate": "Check the box to publish a late agenda.", "needMedia": "Check the box to confirm the news media were told.", "published": "Published ({n}). It now shows in Upcoming meetings with its Posted stamp.", "see": "See it in the list", "added": "Item {n} added: {t}", "removed": "Item removed.", "moved": "Item moved to number {n}.", "up": "Up", "down": "Down", "remove": "Remove", "item": "item", "pub": "Published agenda: {m}. On time.", "pubLate": "Published agenda: {m}. Late, confirmed by the clerk.", "media": "News media told, confirmed by the clerk.", "unpub": "Unpublished agenda: {m}. Reason: {r}. Nothing was deleted.", "repub": "Published again: {m}.", "minutes": "Published approved minutes: {m}.", "alertPub": "Posted alert: {a}.", "alertDown": "Took down alert: {a}. Kept in the records.", "unpubBtn": "Unpublish", "unpubNow": "Unpublish now", "keep": "Keep it posted", "repubBtn": "Publish again", "reason": "Reason", "reasons": ["Posted by mistake", "Wrong date or time", "Meeting cancelled", "Other"], "stateOn": "Posted {d}", "stateOff": "Unpublished {d}. Reason: {r}. It stays in the City's records.", "noPosts": "Nothing posted yet.", "csv": "landing-posting-history.csv", "cols": ["When", "Who", "What"], "alertDone": "Posted. On your site, it shows at the top of every page. Here, look at the top of this page.", "taken": "Taken down. It stays in the history.", "takeDown": "Take down"}, "tpl": {"boil": ["Boil-water notice", "Boil tap water before you drink it or cook with it in this area: {w}. We will post here when the notice is lifted.", "Levee Road and Mill Street"], "lifted": ["Boil-water notice lifted", "The boil-water notice is lifted for {w}. Tests show the water is safe to drink.", "Levee Road and Mill Street"], "road": ["Road closed", "{w} is closed for repairs. Please use another street.", "Cypress Street between 3rd Street and 4th Street"], "hall": ["City Hall closed", "City Hall is closed {w}.", "today because of ice on the roads"]}, "seedAlerts": {"boil": "Boil-water notice: River Road", "road": "Road closed: Ferry Street", "lifted": "Boil-water notice lifted: River Road"}}, DAY = CL.DAY, HOUR = CL.HOUR, L = C.l, S = C.s, LIST = [];
+  var C = {"bodies": {"council": {"name": "City council", "place": "Council Chambers, City Hall, 300 Front Street", "chair": "Mayor Lorene Whitlow", "members": ["Odom", "Mejía", "Pettus", "Holloway", "Greer", "Saldaña", "Kimbrough", "Easley"], "word": "aldermen"}, "plan": {"name": "Planning commission", "place": "Council Chambers, City Hall, 300 Front Street", "chair": "Chair Nora Beasley", "members": ["Beasley", "Lusk", "Ruiz", "Ingram", "Stovall"], "word": "members"}, "parks": {"name": "Parks and recreation board", "place": "Depot Park Community Building, 400 Depot Street", "chair": "Chair Bev Haskins", "members": ["Haskins", "Tull", "Paredes", "Moss", "Pike"], "word": "members"}}, "pool": {"council": ["An ordinance setting water and sewer rates (1st reading)", "A resolution to apply for a state grant for Front Street sidewalks", "Accept the low bid for the 2027 street overlay", "A resolution setting the City's holiday schedule", "An ordinance amending the rules for yard sales", "Buy a used dump truck for the Street Department, up to $48,000", "A resolution naming the new pavilion at Riverfront Park", "Appoint a member to the Planning Commission", "An ordinance closing an unused alley behind Depot Street"], "plan": ["Public hearing: rezoning 410 Depot Street from residential (R-1) to commercial (C-2)", "Variance: a carport 3 feet from the side lot line at 612 Pecan Street", "Site plan: a new retail building in the 1400 block of Sweetgum Avenue", "Lot split: 2 lots at 905 Bayou Drive", "Review the draft sign rules"], "parks": ["Repairs to the Riverfront Park pavilion roof", "Youth ball league fees for 2027", "Christmas parade route on Front Street", "Splash pad hours for next summer", "Lights for the Depot Park walking trail"]}, "mon": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], "clerk": "Marla Vickery", "attend": "In person. To speak during public comment, sign up with the City Clerk before the meeting.", "attendSp": "In person. The meeting is recorded with sound.", "special": ["Accept the low bid for the River Road water main repair", "A resolution to pay for the repair from the water reserve fund"], "fixed": {"call": "Call to order and roll call", "min": "Approve the minutes of the {d} meeting", "fin": "Financial report for {m}", "dept": "Department reports: police, fire, water and sewer, streets", "pc": "Public comment (sign up with the City Clerk before the meeting, 3 minutes each)", "adj": "Adjourn"}, "mn": {"call": "{who} called the meeting to order at {t}. Present: {p} of {n} {word}.", "absent": "Absent: {a}.", "passed": "Passed. Motion: {m}. Second: {s}. Vote: {y}–{no}.", "tabled": "Tabled to the next meeting. Motion: {m}. Second: {s}. Vote: {y}–{no}.", "report": "Given. No vote needed.", "pc": ["No one signed up to speak.", "1 person spoke.", "2 people spoke."], "adj": "Adjourned at {t}"}, "l": {"regular": "Regular meeting", "special": "Special meeting", "where": "Where", "attend": "How to attend", "agenda": "Agenda ({n} items)", "print": "Print this agenda", "notYet": "Agenda not posted yet", "postsOn": "Planned for {d}", "cancelled": "Cancelled. There are no items this month.", "minutes": "Minutes, approved {d}", "draft": "Draft minutes are posted here after the board approves them at its next meeting.", "rec": "Play recording ({n} min)", "signed": "Signed original on file with the City Clerk.", "noneUp": "No upcoming meetings match these filters.", "nonePast": "No past meetings match these filters.", "count": "Upcoming meetings: {u}. Past meetings: {p}.", "allBoards": "All boards", "allYears": "All years", "posted": "Posted", "again": "Posted again", "showAll": "Show all {n} past meetings"}, "s": {"signin": "Signed in", "signout": "Signed out", "who": "M. Vickery", "ruleBiz": "Act 505 of 2025: a regular meeting's agenda must be online at least 3 days before the meeting. This count uses 3 business days.", "ruleCal": "Act 505 of 2025: a regular meeting's agenda must be online at least 3 days before the meeting. This count uses 3 calendar days.", "ruleSp": "Act 505 of 2025: a special meeting's agenda must be online at least 2 hours before the meeting. State law also asks you to tell the local news media at least 2 hours ahead.", "postBy": "Post by {d}", "ok": "On time if you publish now ({n}).", "late": "Late: it is now {n}, after the deadline. You can still publish. The late posting goes in the history.", "past": "This date and time have passed. Pick a later date or time.", "pick": "Pick a date and time to see the posting deadline.", "needText": "Type the agenda item first.", "needDate": "Pick a date for the meeting, then publish.", "needTime": "Pick a time for the meeting, then publish.", "needBoth": "Pick a date and a time for the meeting, then publish.", "needItems": "Add at least 1 agenda item.", "needLate": "Check the box to publish a late agenda.", "needMedia": "Check the box to confirm the news media were told.", "published": "Published ({n}). It now shows in Upcoming meetings with its Posted stamp.", "see": "See it in the list", "added": "Item {n} added: {t}", "removed": "Item removed.", "moved": "Item moved to number {n}.", "up": "Up", "down": "Down", "remove": "Remove", "item": "item", "pub": "Published agenda: {m}. On time.", "pubLate": "Published agenda: {m}. Late, confirmed by the clerk.", "media": "News media told, confirmed by the clerk.", "unpub": "Unpublished agenda: {m}. Reason: {r}. Nothing was deleted.", "repub": "Published again: {m}.", "minutes": "Published approved minutes: {m}.", "alertPub": "Posted alert: {a}.", "alertDown": "Took down alert: {a}. Kept in the records.", "unpubBtn": "Unpublish", "unpubNow": "Unpublish now", "keep": "Keep it posted", "repubBtn": "Publish again", "reason": "Reason", "reasons": ["Posted by mistake", "Wrong date or time", "Meeting cancelled", "Other"], "stateOn": "Posted {d}", "stateOff": "Unpublished {d}. Reason: {r}. It stays in the City's records.", "noPosts": "Nothing posted yet.", "csv": "landing-posting-history.csv", "cols": ["When", "Who", "What"], "alertDone": "Posted. On your site, it shows at the top of every page. Here, look at the top of this page.", "taken": "Taken down. It stays in the history.", "takeDown": "Take down"}, "tpl": {"boil": ["Boil-water notice", "Boil tap water before you drink it or cook with it in this area: {w}. We will post here when the notice is lifted.", "Levee Road and Mill Street"], "lifted": ["Boil-water notice lifted", "The boil-water notice is lifted for {w}. Tests show the water is safe to drink.", "Levee Road and Mill Street"], "road": ["Road closed", "{w} is closed for repairs. Please use another street.", "Cypress Street between 3rd Street and 4th Street"], "hall": ["City Hall closed", "City Hall is closed {w}.", "today because of ice on the roads"]}, "seedAlerts": {"boil": "Boil-water notice: River Road", "road": "Road closed: Ferry Street", "lifted": "Boil-water notice lifted: River Road"}}, DAY = CL.DAY, HOUR = CL.HOUR, L = C.l, S = C.s, LIST = [];
   var up = document.getElementById('up'), pastEl = document.getElementById('past');
   var fBody = document.getElementById('f-body'), fYear = document.getElementById('f-year'), fCount = document.getElementById('f-count');
   function off(b, o) { return (b === 'plan' && o.t <= CL.now && o.k % 3 === 1) || (b === 'parks' && o.k % 4 === 2); }
@@ -653,18 +661,26 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&
   $('c-items').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) { return; }
     var msg = $('c-items-msg');
-    if (b.hasAttribute('data-rm')) { items.splice(+b.getAttribute('data-rm'), 1); drawItems(); msg.textContent = S.removed; return; }
+    if (b.hasAttribute('data-rm')) { 
+      var ri = +b.getAttribute('data-rm'); items.splice(ri, 1); drawItems(); msg.textContent = S.removed;
+      ($('c-items').querySelector('[data-rm="' + Math.min(ri, items.length - 1) + '"]') || $('c-item')).focus(); return;
+    }
     var i = +b.getAttribute('data-i'), j = i + (+b.getAttribute('data-mv'));
     if (j < 0 || j >= items.length) { return; }
     var x = items[i]; items[i] = items[j]; items[j] = x; drawItems(); msg.textContent = S.moved.replace('{n}', j + 1);
     var nb = $('c-items').querySelectorAll('[data-i="' + j + '"][data-mv="' + b.getAttribute('data-mv') + '"]')[0]; if (nb) { nb.focus(); }
   });
   $('c-add').addEventListener('click', function () {
-    var t = $('c-item').value.trim(); if (!t) { $('c-item').focus(); return; }
+    var t = $('c-item').value.trim(); itemErr(!t); if (!t) { $('c-item').focus(); return; }
     var it = {t: t, d: $('c-detail').value.trim()}, at = items.length && items[items.length - 1].last ? items.length - 1 : items.length;
-    items.splice(at, 0, it); drawItems(); $('c-items-msg').textContent = S.added.replace('{n}', at + 1).replace('{t}', t);
+    items.splice(at, 0, it); drawItems(); fixed('items'); $('c-items-msg').textContent = S.added.replace('{n}', at + 1).replace('{t}', t);
     $('c-item').value = ''; $('c-detail').value = ''; $('c-item').focus(); check();
   });
+  function itemErr(on) {
+    $('c-item-err').textContent = on ? S.needText : '';
+    if (on) { $('c-item').setAttribute('aria-invalid', 'true'); $('c-item').setAttribute('aria-describedby', 'c-item-err'); } else { $('c-item').removeAttribute('aria-invalid'); $('c-item').removeAttribute('aria-describedby'); }
+  }
+  $('c-item').addEventListener('input', function () { if (this.value.trim()) { itemErr(false); } });
   $('c-item').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('c-add').click(); } });
   $('c-body').addEventListener('change', function () { $('c-place').value = C.bodies[this.value].place; });
   function form() {
@@ -680,26 +696,45 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&
     var d = f.t, n = 0; while (n < 3) { d -= DAY; var w = CL.dow(d); if (w !== 0 && w !== 6 && !CL.holOn(d)) { n++; } } return d;
   }
   function ic(n) { return '<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>'; }
+  // Publish was pressed with no date, no time, or a past one: say so beside the boxes until it's fixed
+  var needs = false;
+  function pastBox() { return $('c-date').value === new Date(CL.wall()).toISOString().slice(0, 10) ? 'c-time' : 'c-date'; }
+  function whenErr(past) {
+    var d = $('c-date').value, t = $('c-time').value;
+    $('c-when-err').textContent = !needs ? '' : (d && t ? (past ? S.past : '') : (d ? S.needTime : (t ? S.needDate : S.needBoth)));
+    ['c-date', 'c-time'].forEach(function (id) {
+      if (needs && (!$(id).value || (past && id === pastBox()))) { $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', 'c-when-err'); } else { $(id).removeAttribute('aria-invalid'); $(id).removeAttribute('aria-describedby'); }
+    });
+  }
   function check() {
     var f = form(), box = $('c-dl');
-    if (!f) { box.className = 'dl'; box.innerHTML = '<p>' + S.pick + '</p>'; $('c-late').hidden = true; return null; }
+    if (!f) { box.className = 'dl'; box.innerHTML = '<p>' + S.pick + '</p>'; $('c-late').hidden = true; if (needs) { whenErr(false); } pair(); return null; }
     var now = CL.wall(), dl = deadline(f), past = f.t <= now, late = !past && now > dl;
+    if (needs) { needs = past; whenErr(past); }
     var rule = f.type === 'special' ? S.ruleSp : (f.mode === 'cal' ? S.ruleCal : S.ruleBiz);
     box.className = 'dl' + (late || past ? ' late' : '');
     box.innerHTML = '<p>' + rule + '</p><p><strong>' + S.postBy.replace('{d}', CL.fmt(dl, 'stamp')) + '</strong></p><p><strong>' + ic(late || past ? 'warn' : 'check') + (past ? S.past : (late ? S.late : S.ok)).replace('{n}', CL.fmt(now, 'stamp')) + '</strong></p>';
-    $('c-late').hidden = !late; $('c-media').hidden = f.type !== 'special';
+    $('c-late').hidden = !late; if (!late && !past) { fixed('late'); } pair();
     return {f: f, late: late, past: past};
   }
   ['c-date', 'c-time', 'c-body'].forEach(function (id) { $(id).addEventListener('input', check); $(id).addEventListener('change', check); });
   document.querySelectorAll('input[name="c-type"], input[name="c-count"]').forEach(function (r) { r.addEventListener('change', function () {
     if (this.name === 'c-type') { $('c-attend').value = this.value === 'special' ? C.attendSp : C.attend; } check(); }); });
-  function say(html) { $('c-msg').innerHTML = '<p class="state">' + html + '</p>'; }
+  function say(html, why) { $('c-msg').innerHTML = '<p class="state">' + html + '</p>'; $('c-msg').setAttribute('data-why', why || ''); $('c-msg').hidden = false; }
+  // a message about a checkbox shows only while that checkbox does (a date is blank or past for a moment while it's typed)
+  function pair() {
+    var sp = document.querySelector('input[name="c-type"]:checked').value === 'special'; $('c-media').hidden = !sp; if (!sp) { fixed('media'); }
+    $('c-msg').hidden = $('c-msg').getAttribute('data-why') === 'late' && $('c-late').hidden;
+  }
+  function fixed(why) { if ($('c-msg').getAttribute('data-why') === why) { $('c-msg').innerHTML = ''; $('c-msg').setAttribute('data-why', ''); } }
+  $('c-late-ok').addEventListener('change', function () { if (this.checked) { fixed('late'); } });
+  $('c-media-ok').addEventListener('change', function () { if (this.checked) { fixed('media'); } });
   $('c-pub').addEventListener('click', function () {
-    var c = check(); if (!c) { $('c-date').focus(); return; }
-    if (c.past) { $('c-date').focus(); return; }
-    if (!items.length) { say(S.needItems); $('c-item').focus(); return; }
-    if (c.late && !$('c-late-ok').checked) { say(S.needLate); $('c-late-ok').focus(); return; }
-    if (c.f.type === 'special' && !$('c-media-ok').checked) { say(S.needMedia); $('c-media-ok').focus(); return; }
+    var c = check();
+    if (!c || c.past) { $('c-msg').innerHTML = ''; needs = true; $('c-msg').setAttribute('data-why', ''); whenErr(!!c); $(c ? pastBox() : ($('c-date').value ? 'c-time' : 'c-date')).focus(); return; }
+    if (!items.length) { say(S.needItems, 'items'); $('c-item').focus(); return; }
+    if (c.late && !$('c-late-ok').checked) { say(S.needLate, 'late'); $('c-late-ok').focus(); return; }
+    if (c.f.type === 'special' && !$('c-media-ok').checked) { say(S.needMedia, 'media'); $('c-media-ok').focus(); return; }
     var now = CL.wall(), f = c.f;
     LIST.forEach(function (m) { m.fresh = false; });
     var m = {id: 'm-new-' + (++seq), body: f.body, type: f.type, t: f.t, k: 0, place: f.place, attend: f.attend, posted: now, state: 'posted', fresh: true, mine: true,
@@ -734,7 +769,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&
         + '<button type="button" class="btn btn-sm" data-off-now="' + m.id + '">' + S.unpubNow + '</button><button type="button" class="btn btn-sm" data-keep>' + S.keep + '</button></div>';
       b.parentNode.replaceChild(box, b); box.querySelector('select').focus(); return;
     }
-    if (b.hasAttribute('data-keep')) { drawPosts(); return; }
+    if (b.hasAttribute('data-keep')) { drawPosts(); $('c-posts').querySelector('[data-off="' + li.getAttribute('data-id') + '"]').focus(); return; }
     if (b.hasAttribute('data-off-now')) {
       m = byId(b.getAttribute('data-off-now')); m.state = 'off'; m.offAt = CL.wall(); m.reason = li.querySelector('select').value; m.fresh = false;
       log(S.unpub.replace('{m}', label(m)).replace('{r}', m.reason)); render(); drawPosts();
@@ -782,7 +817,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&
     var b = e.target.closest('[data-down]'); if (!b) { return; }
     var li = alertList.querySelector('[data-id="' + b.getAttribute('data-down') + '"]');
     if (li) { log(S.alertDown.replace('{a}', li.getAttribute('data-name'))); li.remove(); }
-    drawAlerts(); $('al-msg').textContent = S.taken;
+    drawAlerts(); $('al-msg').textContent = S.taken; ($('al-now').querySelector('[data-down]') || $('al-tpl')).focus();
   });
   resetItems(); check(); drawPosts(); drawAlerts();
 }());

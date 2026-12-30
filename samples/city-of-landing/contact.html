@@ -209,6 +209,9 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .mtg.fresh{border-color:var(--ac);outline:2px solid var(--ac);outline-offset:-4px}
 .mtg-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-bottom:12px}
 .mtg h3{margin:0 0 4px}
+.mtg .stamp{white-space:normal}
+.alert,.mtg,.past>li,.posts li,.ed li{overflow-wrap:anywhere}
+.alert>div,.mtg-head>div,.posts li>div{min-width:0}
 .tag{display:inline-block;font:600 .9375rem/1.2 var(--sans);padding:4px 8px;border:2px solid var(--ink);border-radius:2px;margin-bottom:8px}
 .tag.sp{background:var(--ink);color:#FFFFFF}
 .when{font-weight:600;margin:0}
@@ -251,7 +254,10 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .posts .acts{grid-column:auto}
 .unpub{display:grid;gap:12px;padding:16px;background:var(--band);border-radius:4px}
 .state{font-weight:600}
-.state.off{color:var(--late)}
+.state.off,.state.err{color:var(--late)}
+.state.err{margin:0}
+#c-when-err:empty{display:none}
+#c-item-err:not(:empty){margin:12px 0 0}
 .log{font-size:1rem}
 .log td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.9375rem}
 .log td:nth-child(2){white-space:nowrap}
@@ -307,7 +313,7 @@ body{font-size:12pt;background:#FFFFFF}a{color:#000000}.band{background:#FFFFFF}
 <main id="main">
 <section class="page-top"><div class="wrap"><h1>Contact City Hall</h1><p class="lede">City Hall, 300 Front Street, Landing, Arkansas. Monday to Friday, 8:00 a.m. to 4:30 p.m., closed on City holidays.</p><p class="status" id="hall-status" aria-live="polite"></p><p>Next City Hall holiday: <span data-hname="0">Thanksgiving Day</span>, <time datetime="2026-11-26" data-k="h:0" data-f="day">Thursday, November 26</time>.</p><p class="btns"><button type="button" class="btn" data-demo="map"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Open in Maps</span></button></p><p><strong>In an emergency, call 911.</strong></p></div></section>
 <section class="section rule-top"><div class="wrap"><h2>Phone directory</h2>
-<div class="scroll-x"><table class="list"><thead><tr><th scope="col">Office</th><th scope="col">Phone</th><th scope="col">Hours</th></tr></thead><tbody><tr><td>City Hall front desk</td><td class="num"><span class="ph">(870) 555-0130</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>City Clerk-Treasurer</td><td class="num"><span class="ph">(870) 555-0134</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Utility billing</td><td class="num"><span class="ph">(870) 555-0136</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Building Inspector and permits</td><td class="num"><span class="ph">(870) 555-0138</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Police, not an emergency</td><td class="num"><span class="ph">(870) 555-0132</span></td><td>24 hours</td></tr><tr><td>Fire Department, not an emergency</td><td class="num"><span class="ph">(870) 555-0133</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Streets and sanitation</td><td class="num"><span class="ph">(870) 555-0135</span></td><td>Mon to Fri, 7:00 a.m. to 3:30 p.m.</td></tr><tr><td>Parks and recreation</td><td class="num"><span class="ph">(870) 555-0139</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Water or sewer break after hours</td><td class="num"><span class="ph">(870) 555-0161</span></td><td>Nights, weekends and holidays</td></tr></tbody></table></div></div></section>
+<div class="scroll-x" role="region" aria-label="Phone directory" tabindex="0"><table class="list"><thead><tr><th scope="col">Office</th><th scope="col">Phone</th><th scope="col">Hours</th></tr></thead><tbody><tr><td>City Hall front desk</td><td class="num"><span class="ph">(870) 555-0130</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>City Clerk-Treasurer</td><td class="num"><span class="ph">(870) 555-0134</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Utility billing</td><td class="num"><span class="ph">(870) 555-0136</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Building Inspector and permits</td><td class="num"><span class="ph">(870) 555-0138</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Police, not an emergency</td><td class="num"><span class="ph">(870) 555-0132</span></td><td>24 hours</td></tr><tr><td>Fire Department, not an emergency</td><td class="num"><span class="ph">(870) 555-0133</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Streets and sanitation</td><td class="num"><span class="ph">(870) 555-0135</span></td><td>Mon to Fri, 7:00 a.m. to 3:30 p.m.</td></tr><tr><td>Parks and recreation</td><td class="num"><span class="ph">(870) 555-0139</span></td><td>Mon to Fri, 8:00 a.m. to 4:30 p.m.</td></tr><tr><td>Water or sewer break after hours</td><td class="num"><span class="ph">(870) 555-0161</span></td><td>Nights, weekends and holidays</td></tr></tbody></table></div></div></section>
 <section class="section band"><div class="wrap"><h2>Send a message</h2><p>Not for emergencies. In an emergency, call 911.</p>
 <form class="fields" novalidate>
 <div><label for="m-to">Which office?</label><select id="m-to"><option>City Clerk-Treasurer</option><option>Utility billing</option><option>Building Inspector and permits</option><option>Mayor's office</option><option>Police, not an emergency</option><option>Parks and recreation</option></select></div>
