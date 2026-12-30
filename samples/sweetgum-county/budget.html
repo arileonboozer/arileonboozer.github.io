@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -313,7 +316,7 @@ mark{background:var(--amber);color:var(--ink);padding:0 2px}
 <section class="section" id="proposed"><div class="wrap">
 <h2>2027 budget: proposed</h2>
 <p class="narrow">Public hearing December 3, 2026, 5:30&nbsp;p.m. The quorum court votes on Ordinance 2026-19 on December 10. Until then, the 2027 column is a proposal.</p>
-<div class="scroll-x" style="max-width:48rem"><table class="list"><caption>Appropriations by fund</caption>
+<div class="scroll-x" role="region" aria-labelledby="t-cap" tabindex="0" style="max-width:48rem"><table class="list"><caption id="t-cap">Appropriations by fund</caption>
 <thead><tr><th scope="col">Fund</th><th scope="col" class="r">2026 adopted</th><th scope="col" class="r">2027 proposed</th></tr></thead>
 <tbody><tr><th scope="row">General fund</th><td class="r">$6,214,300</td><td class="r">$6,398,700</td></tr><tr><th scope="row">Road fund</th><td class="r">$3,486,900</td><td class="r">$3,702,400</td></tr><tr><th scope="row">Jail operations</th><td class="r">$1,742,800</td><td class="r">$1,810,200</td></tr><tr><th scope="row">Solid waste</th><td class="r">$612,000</td><td class="r">$628,500</td></tr><tr><th scope="row">County library</th><td class="r">$398,500</td><td class="r">$404,100</td></tr><tr><th scope="row">Emergency 911</th><td class="r">$544,200</td><td class="r">$561,900</td></tr></tbody><tfoot><tr><th scope="row">Total</th><td class="r">$12,998,700</td><td class="r">$13,505,800</td></tr></tfoot></table></div>
 <div class="acts"><button type="button" class="btn" id="csv"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-download"/></svg><span>Download this table (CSV)</span></button>

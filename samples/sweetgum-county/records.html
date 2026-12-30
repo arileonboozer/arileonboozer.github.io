@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -336,7 +339,7 @@ mark{background:var(--amber);color:var(--ink);padding:0 2px}
 <div><button type="button" class="btn btn-go" data-demo="foia">Send request</button></div>
 </form></div>
 </div></section>
-<section class="section band"><div class="wrap"><div class="scroll-x"><table class="list"><caption>Who keeps which records</caption>
+<section class="section band"><div class="wrap"><div class="scroll-x" role="region" aria-labelledby="t-cap" tabindex="0"><table class="list"><caption id="t-cap">Who keeps which records</caption>
 <thead><tr><th scope="col">Office</th><th scope="col">Records</th><th scope="col">Phone</th></tr></thead><tbody><tr><td>County Clerk</td><td>Quorum court minutes and ordinances, marriage licenses, voter registration</td><td class='num'>(870) 555-0151</td></tr><tr><td>Circuit Clerk</td><td>Circuit court files, deeds and other land records</td><td class='num'>(870) 555-0152</td></tr><tr><td>Assessor</td><td>Property values and assessment records</td><td class='num'>(870) 555-0153</td></tr><tr><td>Collector</td><td>Tax statements and receipts</td><td class='num'>(870) 555-0154</td></tr><tr><td>Sheriff</td><td>Incident reports and jail records</td><td class='num'>(870) 555-0156</td></tr><tr><td>County Judge's office</td><td>Contracts, bids, road department and anything else, or if you're not sure</td><td class='num'>(870) 555-0150</td></tr></tbody></table></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">

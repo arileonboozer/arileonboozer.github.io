@@ -190,6 +190,9 @@ li{margin-bottom:4px}
 .staff h3{margin-top:24px}
 .st-row{background:#fff;border:1px solid var(--staff-line);border-radius:4px;padding:16px;margin-bottom:12px}
 .st-row p{margin:0 0 8px;font-weight:600}
+.closure,.st-row p{overflow-wrap:anywhere}
+.closure dd{min-width:6rem}
+@media (max-width:359px){.closure dl{grid-template-columns:1fr;gap:0}.closure dd{margin-bottom:8px}}
 .st-grid{display:grid;gap:12px}
 @media (min-width:720px){.st-grid{grid-template-columns:1fr 1fr}}
 .st-live{font-weight:600;margin:16px 0 0;min-height:1.6em}
@@ -327,7 +330,7 @@ mark{background:var(--amber);color:var(--ink);padding:0 2px}
 <div class="acts"><button type="button" class="btn" data-demo="doc"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg><span>Results of past elections</span></button></div></div>
 </div></section>
 <section class="section"><div class="wrap">
-<div class="scroll-x"><table class="list"><caption>Polling places used on November 3, 2026</caption>
+<div class="scroll-x" role="region" aria-labelledby="t-cap" tabindex="0"><table class="list"><caption id="t-cap">Polling places used on November 3, 2026</caption>
 <thead><tr><th scope="col">Polling place</th><th scope="col">Address</th><th scope="col">JP districts voting here</th></tr></thead>
 <tbody><tr><td>Landing Community Center</td><td>210 Elm Street, Landing</td><td>1, 2, 3</td></tr><tr><td>Sweetgum County Fairgrounds, Exhibit Hall</td><td>900 Fair Road, Landing</td><td>4, 5</td></tr><tr><td>Persimmon Landing Town Hall</td><td>12 Main Street, Persimmon Landing</td><td>6</td></tr><tr><td>Gum Pond Volunteer Fire Station</td><td>4100 County Road 330</td><td>7</td></tr><tr><td>Oxbow Bend Community Building</td><td>2600 County Road 455</td><td>8</td></tr><tr><td>Willow Chute Volunteer Fire Station</td><td>1500 County Road 307</td><td>9</td></tr><tr><td>Sandhill Community Building</td><td>3300 County Road 118</td><td>10, 11</td></tr></tbody></table></div>
 <p class="note" style="margin-top:12px">The election commission confirms polling places before each election. Every polling place has a ground-level entrance.</p>
